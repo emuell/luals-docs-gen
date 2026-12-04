@@ -13,7 +13,7 @@
 			* [field2](#GlobalTestClass1.field2) : [`string`](../API/builtins/string.md)
 	* [GlobalTestClass2](#GlobalTestClass2)
 		* [Properties](#GlobalTestClass2.Properties)
-			* [alias](#GlobalTestClass2.alias) : [`SomeAlias`](#SomeAlias)
+			* [alias](#GlobalTestClass2.alias) : [`SomeAlias`](#GlobalTestClass2.SomeAlias)
 			* [field](#GlobalTestClass2.field) : [`GlobalTestClass1`](#GlobalTestClass1)
 		* [Aliases](#GlobalTestClass2.Aliases)
 			* [SomeAlias](#GlobalTestClass2.SomeAlias)
@@ -51,7 +51,7 @@
 # GlobalTestClass2 { #GlobalTestClass2 }
 ---
 ## Properties { #GlobalTestClass2.Properties }
-### alias : [`SomeAlias`](#SomeAlias) { #GlobalTestClass2.alias }
+### alias : [`SomeAlias`](#GlobalTestClass2.SomeAlias) { #GlobalTestClass2.alias }
 > This is an alias
 
 ### field : [`GlobalTestClass1`](#GlobalTestClass1) { #GlobalTestClass2.field }

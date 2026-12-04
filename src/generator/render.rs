@@ -255,8 +255,8 @@ fn enum_link(text: &str, url: &str, hash: &str) -> String {
     format!("[`{}`]({}.md#{})", text, url, hash)
 }
 
-fn alias_link(text: &str, hash: &str) -> String {
-    format!("[`{}`](#{})", text, hash)
+fn alias_link(ctx: &RenderContext, name: &str) -> String {
+    format!("[`{}`](#{})", name, ctx.id(name))
 }
 
 fn header_link(ctx: &RenderContext, name: &str) -> String {
@@ -386,7 +386,7 @@ impl Kind {
                 k.as_ref().link(ctx),
                 file_link("?", &format!("{}API/builtins/nil", ctx.url_root))
             ),
-            Kind::Alias(alias) => alias_link(&alias.name, &alias.name),
+            Kind::Alias(alias) => alias_link(ctx, &alias.name),
             Kind::Function(f) => f.short(ctx, NameFormat::Omit, NameFormat::Plain),
             Kind::Table(k, v) => format!(
                 "{}`<`{}, {}`>`",
