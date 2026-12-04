@@ -32,7 +32,7 @@ jobs:
       - name: Validate Class-Book Links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --offline --root-dir "$GITHUB_WORKSPACE/test/by_class/book" test/by_class/book
+          args: --no-progress --include-fragments --offline --root-dir "$GITHUB_WORKSPACE/test/by_class/book" test/by_class/book
           fail: true
           
       - name: Build File-Book
