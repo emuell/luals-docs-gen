@@ -20,8 +20,9 @@ To create or update API definitions, simply build and run the application.
 # List all options
 cargo run -- --help
 
-# Build and update the example mdbook in this crate
-cargo run -- ./test/definitions ./test/src
+# Build and update the example mdbooks in this crate
+cargo run -- ./test/definitions ./test/by_file/src -n acme
+cargo run -- ./test/definitions ./test/by_class/src -o by-class -n acme
 ```
 
 ### Library
