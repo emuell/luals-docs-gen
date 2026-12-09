@@ -1,0 +1,41 @@
+// Project-local debug configurations for Zed.
+// See: https://zed.dev/docs/debugger
+//
+// 'Generate API' can't use Zed's cargo locator, as it drops the scenario's "args".
+// Instead of a "program" path, it creates the LLDB target via Python, so the
+// ".exe" suffix gets added on Windows only.
+//
+// 'Unit Tests' omits "request" and "program": Zed's cargo locator then builds
+// the test binary (adding --no-run) and fills in its path.
+[
+	{
+		"label": "Debug 'Generate API'",
+		"adapter": "CodeLLDB",
+		"request": "launch",
+		"build": {
+			"command": "cargo",
+			"args": ["build", "--bin", "luals_docs_gen"]
+		},
+		"sourceLanguages": ["rust"],
+		"targetCreateCommands": [
+			"script import sys; lldb.debugger.SetSelectedTarget(lldb.debugger.CreateTarget(r'$ZED_WORKTREE_ROOT' + '/target/debug/luals_docs_gen' + ('.exe' if sys.platform == 'win32' else '')))"
+		],
+		"args": [
+			"--order=by-class",
+			"--namespace=acme",
+			"./test/definitions",
+			"./test/by_class/src"
+		],
+		"cwd": "$ZED_WORKTREE_ROOT"
+	},
+	{
+		"label": "Debug 'Unit Tests'",
+		"adapter": "CodeLLDB",
+		"build": {
+			"command": "cargo",
+			"args": ["test", "--bin", "luals_docs_gen"]
+		},
+		"sourceLanguages": ["rust"],
+		"cwd": "$ZED_WORKTREE_ROOT"
+	}
+]
